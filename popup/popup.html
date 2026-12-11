@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><title>ScrollAnchor</title><link rel="stylesheet" href="popup.css"></head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="brand">
+        <div class="brand-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></div>
+        <div><h1>ScrollAnchor</h1><span class="sub">Reading Position &amp; Shelf</span></div>
+      </div>
+      <div class="segmented" style="width:146px">
+        <button class="seg-btn active" id="tabActive">Reading</button>
+        <button class="seg-btn" id="tabDone">Finished</button>
+      </div>
+    </header>
+
+    <div class="notice-banner hidden" id="internalBanner">Unavailable on Chrome internal pages. Open any article to pin or track reading.</div>
+
+    <section class="card col">
+      <div class="row">
+        <span class="section-label" style="margin:0">Current Page Pins (Alt+M)</span>
+        <button class="btn btn-primary btn-xs" id="pinNowBtn">+ Pin Spot</button>
+      </div>
+      <div class="list" id="pinList" style="max-height:105px"></div>
+    </section>
+
+    <section class="card col">
+      <div class="row" style="flex-wrap:wrap;gap:4px">
+        <span class="section-label" style="margin:0">Reading Shelf</span>
+        <div class="row" style="gap:4px;flex-shrink:0">
+          <button class="btn btn-ghost btn-xs" id="clearReadingBtn" style="white-space:nowrap">Clear Reading</button>
+          <button class="btn btn-ghost btn-xs" id="clearDoneBtn" style="white-space:nowrap">Clear Finished</button>
+          <button class="btn btn-ghost btn-xs" id="clearAllBtn" style="white-space:nowrap">Clear All</button>
+        </div>
+      </div>
+      <div class="confirm-bar hidden" id="clearAllConfirm">
+        <span>Clear entire Reading Shelf &amp; pins?</span>
+        <div class="row" style="gap:4px">
+          <button class="btn btn-danger btn-xs" id="confirmClearAllBtn">Confirm</button>
+          <button class="btn btn-xs" id="cancelClearAllBtn">Cancel</button>
+        </div>
+      </div>
+      <div class="search-wrap">
+        <input class="input" id="shelfSearch" placeholder="Search saved articles..." style="padding:6px 28px 6px 10px;font-size:12px">
+        <button class="clear-search-btn hidden" id="clearSearchBtn" type="button" aria-label="Clear search">×</button>
+      </div>
+      <div class="list" id="shelf" style="max-height:175px"></div>
+    </section>
+
+    <section class="card col">
+      <div class="row">
+        <span class="section-label" style="margin:0">Preferences</span>
+        <button class="btn btn-ghost btn-xs" id="resetSettingsBtn">Reset Defaults</button>
+      </div>
+      <div class="row" style="font-size:12px"><span>Auto-scroll smoothly on return</span><label class="switch"><input type="checkbox" id="autoToggle"><span class="slider"></span></label></div>
+      <div class="row" style="font-size:12px"><span>Show top hairline progress bar</span><label class="switch"><input type="checkbox" id="barToggle"><span class="slider"></span></label></div>
+    </section>
+
+    <section class="card col">
+      <div class="row">
+        <span class="section-label" style="margin:0">Ignored Domains</span>
+        <div class="row" style="gap:4px">
+          <button class="btn btn-xs" id="ignoreSiteBtn">+ Ignore Site</button>
+          <button class="btn btn-ghost btn-xs" id="clearIgnoredBtn">Clear</button>
+        </div>
+      </div>
+      <div class="row">
+        <input class="input" id="ignoredInput" placeholder="e.g., youtube.com" style="padding:6px 10px;font-size:12px">
+        <button class="btn btn-xs" id="addIgnoredBtn">Add</button>
+      </div>
+      <div class="row-wrap" id="ignoredChips"></div>
+    </section>
+
+    <footer class="footer">
+      <span>100% Local · Spotlight Resume</span>
+      <button class="btn btn-ghost btn-xs" id="themeBtn">Theme</button>
+    </footer>
+  </div>
+  <div class="toast" id="toast"></div>
+  <script src="popup.js"></script>
+</body>
+</html>
