@@ -6,6 +6,16 @@
 
 ![ScrollAnchor Preview](docs/preview.png)
 
+## What It Can Do (Screenshots)
+
+| 1. Anchor Tracker Popup | 2. Saved Reading Pins |
+| :---: | :---: |
+| ![1. Anchor Tracker Popup](docs/01-overview.png)<br>_Tracks reading progress per URL using stable DOM paragraph anchors._ | ![2. Saved Reading Pins](docs/02-action.png)<br>_Manual Alt+M pins and auto-scroll checkpoints organized cleanly._ |
+
+| 3. Completed & Progress Bar | 4. In-Page Progress Bar |
+| :---: | :---: |
+| ![3. Completed & Progress Bar](docs/03-controls.png)<br>_Filter Finished reads or toggle the non-intrusive reading progress bar._ | ![4. In-Page Progress Bar](docs/04-result.png)<br>_Floating top reading indicator rendered cleanly on long articles._ |
+
 ## Overview
 Remembers your exact reading position on long articles and resumes with a warm paragraph spotlight. Built using `Toolbar Action Popup, Content Script Page Integration, Background Service Worker` with `chrome.storage.local` persistence and zero external dependencies.
 
@@ -60,6 +70,10 @@ content/
   scroll_anchor.js
 docs/
   preview.png
+  01-overview.png
+  02-action.png
+  03-controls.png
+  04-result.png
 icons/
   icon128.png
   icon16.png
